@@ -12,7 +12,7 @@ const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
 });
 
-const siteUrl = "https://uzii1201.github.io/portfolio";
+const siteUrl = "https://uziaguero.vercel.app";
 const siteName = "Uzi Aguero — Developer OS";
 const description =
   "Portafolio interactivo de Uzi Aguero, Full-Stack Developer. Una consola como centro de la experiencia.";

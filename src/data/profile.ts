@@ -5,5 +5,5 @@ export const PROFILE = {
   email: "uziaguero@gmail.com",
   githubUrl: "https://github.com/uzii1201",
   linkedinUrl: "https://py.linkedin.com/in/uzi-ag%C3%BCero-9b4a32295",
-  resumeUrl: "/portfolio/pdfs/cv.pdf",
+  resumeUrl: "/pdfs/cv.pdf",
 };
