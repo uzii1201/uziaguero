@@ -13,7 +13,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 const siteUrl = "https://uziaguero.vercel.app";
-const siteName = "Uzi Aguero — Developer OS";
+const siteName = "Uzi Aguero - Portfolio";
 const description =
   "Portafolio interactivo de Uzi Aguero, Full-Stack Developer. Una consola como centro de la experiencia.";
 
@@ -40,6 +40,9 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true,
+  },
+  icons: {
+    icon: "/favicon.svg",
   },
   alternates: {
     canonical: siteUrl,

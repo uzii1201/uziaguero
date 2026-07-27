@@ -5,7 +5,7 @@ export interface Project {
   tech: string[];
   image: string;
   repoUrl: string;
-  demoUrl: string;
+  demoUrl?: string;
 }
 
 export const PROJECTS: Project[] = [
@@ -17,7 +17,6 @@ export const PROJECTS: Project[] = [
     tech: ["Python", "HTML", "CSS"],
     image: "/images/projects/notermux.png",
     repoUrl: "https://github.com/uzii1201/NoTermux",
-    demoUrl: "#",
   },
   {
     id: "powerrename",
@@ -27,7 +26,6 @@ export const PROJECTS: Project[] = [
     tech: ["Python", "PySide6"],
     image: "/images/projects/powerrename.png",
     repoUrl: "https://github.com/uzii1201/PowerRename",
-    demoUrl: "#",
   },
   {
     id: "uzii-landing",
@@ -37,6 +35,6 @@ export const PROJECTS: Project[] = [
     tech: ["JavaScript", "HTML", "CSS"],
     image: "/images/projects/uzii_landing.png",
     repoUrl: "https://github.com/uzii1201/uzii",
-    demoUrl: "#",
+    demoUrl: "https://uzii1201.github.io/uzii/",
   },
 ];

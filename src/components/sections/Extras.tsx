@@ -6,6 +6,7 @@ import {
   Music,
   BookOpen,
   Layers,
+  Gamepad2,
   type LucideIcon,
 } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
@@ -19,6 +20,7 @@ const ICONS: Record<ExtraInterest["icon"], LucideIcon> = {
   music: Music,
   book: BookOpen,
   layers: Layers,
+  gamepad: Gamepad2,
 };
 
 export function Extras() {

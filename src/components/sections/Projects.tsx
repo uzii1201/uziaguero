@@ -52,15 +52,17 @@ export function Projects() {
                 <Code2 className="size-4" />
                 Repo
               </a>
-              <a
-                href={project.demoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-sm text-foreground/60 transition-colors hover:text-primary"
-              >
-                <ExternalLink className="size-4" />
-                Demo
-              </a>
+              {project.demoUrl && (
+                <a
+                  href={project.demoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-sm text-foreground/60 transition-colors hover:text-primary"
+                >
+                  <ExternalLink className="size-4" />
+                  Demo
+                </a>
+              )}
             </CardFooter>
           </Card>
         ))}

@@ -2,7 +2,7 @@ export interface ExtraInterest {
   id: string;
   title: string;
   description: string;
-  icon: "terminal" | "workflow" | "server" | "camera" | "music" | "book" | "layers";
+  icon: "terminal" | "workflow" | "server" | "camera" | "music" | "book" | "layers" | "gamepad";
 }
 
 export const EXTRAS: ExtraInterest[] = [
@@ -47,5 +47,11 @@ export const EXTRAS: ExtraInterest[] = [
     title: "Arquitectura de Software",
     description: "Me interesa el diseño de sistemas escalables y mantenibles.",
     icon: "layers",
+  },
+  {
+    id: "gamedev",
+    title: "Desarrollo de Videojuegos",
+    description: "Me gusta el desarrollo de videojuegos como hobby y proyectos personales con Godot.",
+    icon: "gamepad",
   },
 ];

@@ -34,7 +34,13 @@ export function Navbar({
   return (
     <header className="sticky top-0 z-20 border-b border-border bg-surface/80 backdrop-blur-sm">
       <nav className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-6">
-        <span className="font-mono text-sm text-foreground">~/portfolio</span>
+        <button
+          type="button"
+          onClick={() => goTo("home")}
+          className="font-mono text-sm text-foreground transition-colors hover:text-primary"
+        >
+          ~/portfolio
+        </button>
 
         <div className="hidden items-center gap-6 sm:flex">
           <ul className="flex items-center gap-6">
@@ -86,7 +92,15 @@ export function Navbar({
             </SheetTrigger>
             <SheetContent side="right">
               <SheetHeader>
-                <SheetTitle className="font-mono">~/portfolio</SheetTitle>
+                <SheetTitle className="font-mono">
+                  <button
+                    type="button"
+                    onClick={() => goTo("home")}
+                    className="w-full text-left font-mono"
+                  >
+                    ~/portfolio
+                  </button>
+                </SheetTitle>
               </SheetHeader>
               <ul className="flex flex-col gap-1 px-4">
                 {NAV_ITEMS.map((item) => {

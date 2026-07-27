@@ -37,10 +37,7 @@ export function Stack() {
                       <span className="text-primary">uso:</span> {tech.usage}
                     </p>
                     <p className="mt-2 text-muted">{tech.description}</p>
-                    <p className="mt-2 text-muted">
-                      <span className="text-primary">proyectos:</span>{" "}
-                      {tech.relatedProjects.join(", ")}
-                    </p>
+
                   </HoverCardContent>
                 </HoverCard>
               ))}
