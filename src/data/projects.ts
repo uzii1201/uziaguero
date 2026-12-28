@@ -35,6 +35,6 @@ export const PROJECTS: Project[] = [
     tech: ["JavaScript", "HTML", "CSS"],
     image: "/images/projects/uzii_landing.png",
     repoUrl: "https://github.com/uzii1201/uzii",
-    demoUrl: "https://uzii1201.github.io/uzii/",
+    demoUrl: "https://uzii.vercel.app/",
   },
 ];

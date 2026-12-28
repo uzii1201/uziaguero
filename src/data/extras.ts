@@ -13,7 +13,7 @@ export const EXTRAS: ExtraInterest[] = [
     title: "uzii",
     description: "Mi proyecto musical: un espacio para compartir mi obra y experimentar con sonido.",
     icon: "music",
-    url: "https://uzii1201.github.io/uzii/",
+    url: "https://uzii.vercel.app/",
     linkLabel: "Visitar uzii",
   },
   {
