@@ -104,47 +104,48 @@ export function Navbar({
       </header>
 
       {mobileOpen && (
-        <div
-          className="offcanvas-backdrop fade show"
-          onClick={() => setMobileOpen(false)}
-          aria-hidden="true"
-        />
-      )}
-      <div
-        className={cn("offcanvas offcanvas-end app-offcanvas", mobileOpen && "show")}
-        role="dialog"
-        aria-modal="true"
-        aria-label="Menú de navegación"
-        aria-hidden={!mobileOpen}
-      >
-        <div className="offcanvas-header">
-          <h2 className="offcanvas-title h6 m-0">
-            <span className="app-brand">whoamien</span>
-          </h2>
-          <button
-            type="button"
-            className="btn-close"
+        <>
+          <div
+            className="offcanvas-backdrop fade show"
             onClick={() => setMobileOpen(false)}
-            aria-label="Cerrar menú"
+            aria-hidden="true"
           />
-        </div>
-        <div className="offcanvas-body">
-          <ul className="nav flex-column gap-1">
-            {NAV_ITEMS.map((item) => (
-              <li key={item.id}>
-                <a
-                  href={`#${item.id}`}
-                  aria-current={activeSection === item.id ? "page" : undefined}
-                  onClick={() => goTo(item.id)}
-                  className={cn("app-nav-link", activeSection === item.id && "active")}
-                >
-                  {item.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
+          <div
+            className="offcanvas offcanvas-end app-offcanvas show"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Menú de navegación"
+          >
+            <div className="offcanvas-header">
+              <h2 className="offcanvas-title h6 m-0">
+                <span className="app-brand">whoami</span>
+              </h2>
+              <button
+                type="button"
+                className="btn-close"
+                onClick={() => setMobileOpen(false)}
+                aria-label="Cerrar menú"
+              />
+            </div>
+            <div className="offcanvas-body">
+              <ul className="nav flex-column gap-1">
+                {NAV_ITEMS.map((item) => (
+                  <li key={item.id}>
+                    <a
+                      href={`#${item.id}`}
+                      aria-current={activeSection === item.id ? "page" : undefined}
+                      onClick={() => goTo(item.id)}
+                      className={cn("app-nav-link", activeSection === item.id && "active")}
+                    >
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </>
+      )}
     </>
   );
 }

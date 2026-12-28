@@ -12,7 +12,7 @@ export function Home() {
   return (
     <section id="inicio" className="app-hero">
       <div className="container app-container">
-        <div className="row align-items-center g-5">
+        <div className="row align-items-center gy-5 gx-4">
           <div className="col-lg-7">
             <p className="app-eyebrow mb-3">{PROFILE.role}</p>
             <h1 className="app-hero-title mb-3">{PROFILE.name}</h1>
