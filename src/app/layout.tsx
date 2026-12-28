@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
+import "bootstrap/dist/css/bootstrap.min.css";
 import "./globals.css";
 
 const inter = Inter({
@@ -15,7 +16,7 @@ const jetbrainsMono = JetBrains_Mono({
 const siteUrl = "https://uziaguero.vercel.app";
 const siteName = "Uzi Aguero - Portfolio";
 const description =
-  "Portafolio interactivo de Uzi Aguero, Full-Stack Developer. Una consola como centro de la experiencia.";
+  "Portafolio de Uzi Aguero, Full-Stack Developer. Proyectos, stack técnico y arquitectura del sitio.";
 
 export const metadata: Metadata = {
   title: {
@@ -49,20 +50,6 @@ export const metadata: Metadata = {
   },
 };
 
-const FOUC_SCRIPT = `
-  (function() {
-    try {
-      var theme = localStorage.getItem("theme");
-      if (!theme) {
-        theme = window.matchMedia("(prefers-color-scheme: light)").matches
-          ? "light"
-          : "dark";
-      }
-      document.documentElement.classList.add(theme);
-    } catch (e) {}
-  })();
-`;
-
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -71,12 +58,10 @@ export default function RootLayout({
   return (
     <html
       lang="es"
-      className={`${inter.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      data-bs-theme="dark"
+      className={`${inter.variable} ${jetbrainsMono.variable} h-100`}
     >
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: FOUC_SCRIPT }} />
-      </head>
-      <body className="min-h-full flex flex-col bg-background text-foreground">
+      <body className="d-flex flex-column min-vh-100">
         {children}
       </body>
     </html>

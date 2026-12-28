@@ -1,7 +1,7 @@
 export interface StackTech {
   id: string;
   name: string;
-  experience: string;
+  experience?: string;
   usage: string;
   description: string;
 }
@@ -9,6 +9,7 @@ export interface StackTech {
 export interface StackGroup {
   id: string;
   title: string;
+  subtitle?: string;
   items: StackTech[];
 }
 
@@ -16,108 +17,131 @@ export const STACK_GROUPS: StackGroup[] = [
   {
     id: "backend",
     title: "Backend",
+    subtitle: "APIs, servicios y lógica de negocio",
     items: [
       {
         id: "python",
         name: "Python",
         experience: "2 años",
         usage: "Diario",
-        description: "Lenguaje principal para APIs, scripts y automatización — uso laboral diario.",
+        description:
+          "Lenguaje principal para APIs, scripts y automatización — uso laboral.",
       },
       {
-        id: "nodejs",
-        name: "Node.js",
-        experience: "2 años",
-        usage: "Frecuente",
-        description: "Entorno de ejecución para APIs y herramientas backend — uso laboral.",
+        id: "php-laravel",
+        name: "PHP · Laravel",
+        usage: "Esporádico",
+        description:
+          "Desarrollo de aplicaciones y APIs web con PHP y Laravel — uso laboral.",
+      },
+      {
+        id: "oracle-apex",
+        name: "Oracle APEX",
+        usage: "Esporádico",
+        description:
+          "Aplicaciones web low-code sobre Oracle Database — uso comercial.",
       },
     ],
   },
   {
     id: "frontend",
     title: "Frontend",
+    subtitle: "Interfaces web y de escritorio",
     items: [
       {
         id: "javascript",
         name: "JavaScript",
         experience: "2 años",
         usage: "Diario",
-        description: "Lenguaje base del desarrollo web moderno — uso laboral diario.",
-      },
-      {
-        id: "tailwind",
-        name: "Tailwind CSS",
-        experience: "2 años",
-        usage: "Frecuente",
-        description: "Sistema de estilos utilitario — uso laboral frecuente.",
+        description:
+          "Lenguaje base del desarrollo web moderno — uso laboral.",
       },
       {
         id: "html",
         name: "HTML",
         experience: "2 años",
         usage: "Diario",
-        description: "Lenguaje de marcado para la web — uso laboral diario.",
+        description: "Lenguaje de marcado para la web — uso laboral.",
       },
       {
         id: "css",
         name: "CSS",
         experience: "2 años",
         usage: "Diario",
-        description: "Estilos y diseño responsivo — uso laboral diario.",
+        description: "Estilos y diseño responsivo — uso laboral.",
+      },
+      {
+        id: "bootstrap",
+        name: "Bootstrap",
+        experience: "1 año",
+        usage: "Frecuente",
+        description:
+          "Framework de CSS para interfaces responsivas y componentes — uso laboral.",
+      },
+      {
+        id: "pyside6",
+        name: "PySide6 / Qt",
+        usage: "Ocasional",
+        description:
+          "Interfaces gráficas de escritorio en Python — uso laboral.",
       },
     ],
   },
   {
     id: "templates",
     title: "Templates",
+    subtitle: "Renderizado de vistas y documentos",
     items: [
       {
         id: "jinja",
         name: "Jinja",
         experience: "1 año",
         usage: "Diario",
-        description: "Motor de plantillas Python — uso laboral diario.",
+        description: "Motor de plantillas Python — uso laboral.",
       },
     ],
   },
   {
     id: "database",
-    title: "Database",
+    title: "Bases de datos",
+    subtitle: "Modelado, consultas y persistencia",
     items: [
       {
         id: "postgresql",
         name: "PostgreSQL",
         experience: "1 año",
         usage: "Diario",
-        description: "Base de datos relacional — uso laboral diario.",
+        description: "Base de datos relacional — uso laboral.",
       },
       {
         id: "mariadb",
         name: "MariaDB",
         experience: "1 año",
         usage: "Diario",
-        description: "Base de datos relacional open-source — uso laboral diario.",
+        description:
+          "Base de datos relacional open-source — uso laboral.",
       },
       {
         id: "sqlite",
         name: "SQLite",
         experience: "2 años",
         usage: "Frecuente",
-        description: "Base de datos ligera embebida — proyectos internos y prototipos.",
+        description:
+          "Base de datos ligera embebida — uso en prototipos y herramientas.",
+      },
+      {
+        id: "oracle-database",
+        name: "Oracle Database",
+        usage: "Esporádico",
+        description: "Base de datos relacional empresarial — uso comercial.",
       },
     ],
   },
   {
     id: "infrastructure",
-    title: "Infrastructure",
+    title: "Infraestructura y herramientas",
+    subtitle: "Entorno de desarrollo y despliegue",
     items: [
-      {
-        id: "docker",
-        name: "Docker",
-        experience: "1 año",
-        usage: "Frecuente",
-        description: "Empaquetado y despliegue de servicios — uso laboral.",
-      },
       {
         id: "git",
         name: "Git",
@@ -132,73 +156,76 @@ export const STACK_GROUPS: StackGroup[] = [
         usage: "Diario",
         description: "Sistema operativo principal — uso laboral.",
       },
+      {
+        id: "docker",
+        name: "Docker",
+        experience: "1 año",
+        usage: "Frecuente",
+        description: "Empaquetado y despliegue de servicios — uso laboral.",
+      },
     ],
   },
   {
-    id: "learning",
-    title: "Aprendiendo",
+    id: "ai-tools",
+    title: "Herramientas de IA",
+    subtitle: "Asistencia en desarrollo y revisión de código",
     items: [
       {
-        id: "gds-godot",
-        name: "GDScript / Godot",
-        experience: "2 años",
-        usage: "Proyectos internos",
-        description: "Desarrollo de videojuegos en Godot Engine — proyectos internos y académicos.",
+        id: "claude-code",
+        name: "Claude Code",
+        usage: "Frecuente",
+        description:
+          "Asistencia para escribir, refactorizar y revisar código — uso laboral y personal.",
       },
       {
-        id: "blockbench",
-        name: "Blockbench",
-        experience: "1 año",
-        usage: "Aprendiendo",
-        description: "Modelado 3D low-poly y pixel art para videojuegos.",
-      },
-      {
-        id: "libresprite",
-        name: "Libresprite",
-        experience: "Iniciando",
-        usage: "Aprendiendo",
-        description: "Pixel art y edición de sprites — fork open-source de Aseprite.",
+        id: "opencode",
+        name: "OpenCode",
+        usage: "Frecuente",
+        description:
+          "Agente de código en terminal para desarrollo y mantenimiento — uso laboral y personal.",
       },
     ],
   },
   {
     id: "internal-projects",
-    title: "Proyectos Internos",
+    title: "Proyectos internos",
+    subtitle: "Herramientas personales y prototipos, sin experiencia laboral",
     items: [
       {
         id: "react",
         name: "React",
-        experience: "1 año",
         usage: "Ocasional",
-        description: "Base de interfaces — actualmente con uso reducido en proyectos internos.",
+        description: "Biblioteca para interfaces de usuario — uso personal.",
       },
       {
         id: "nextjs",
         name: "Next.js",
-        experience: "1 año",
         usage: "Ocasional",
-        description: "Framework React — actualmente con uso reducido en proyectos internos.",
-      },
-      {
-        id: "typescript",
-        name: "TypeScript",
-        experience: "1 año",
-        usage: "Ocasional",
-        description: "Tipado estático sobre JS — actualmente con uso reducido en proyectos internos.",
+        description: "Framework React para aplicaciones web — uso personal.",
       },
       {
         id: "fastapi",
         name: "FastAPI",
-        experience: "1 año",
         usage: "Ocasional",
-        description: "Framework de APIs REST — actualmente con uso reducido en proyectos internos.",
+        description: "Framework Python para APIs REST — uso personal.",
       },
       {
-        id: "rust",
-        name: "Rust",
-        experience: "1 año",
-        usage: "Ocasional",
-        description: "Lenguaje de sistemas — actualmente con uso reducido en proyectos internos.",
+        id: "nodejs",
+        name: "Node.js",
+        usage: "Esporádico",
+        description: "Entorno de ejecución JavaScript en servidor — uso personal.",
+      },
+      {
+        id: "typescript",
+        name: "TypeScript",
+        usage: "Esporádico",
+        description: "Superset tipado de JavaScript — uso personal.",
+      },
+      {
+        id: "tailwind",
+        name: "Tailwind CSS",
+        usage: "Esporádico",
+        description: "Framework de CSS utilitario — uso personal.",
       },
     ],
   },

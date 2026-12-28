@@ -1,24 +1,17 @@
 import Link from "next/link";
-import { Background } from "@/components/layout/Background";
 import { Footer } from "@/components/layout/Footer";
 
 export default function NotFound() {
   return (
-    <div className="relative flex min-h-screen flex-col">
-      <Background />
-      <main className="flex flex-1 items-center justify-center px-4">
-        <div className="mx-auto flex max-w-lg flex-col items-center gap-4 text-center">
-          <p className="font-mono text-sm text-primary">404 — not found</p>
-          <h1 className="text-4xl font-semibold text-foreground sm:text-5xl">
-            Esta página no existe
-          </h1>
-          <p className="font-mono text-sm text-muted">
-            El comando que buscas no está en el PATH. Revisa la URL o vuelve al inicio.
+    <div className="d-flex flex-column min-vh-100">
+      <main className="flex-grow-1 d-flex align-items-center justify-content-center px-3 py-5">
+        <div className="app-card p-4 text-center" style={{ maxWidth: "32rem" }}>
+          <p className="app-eyebrow mb-3">404 — not found</p>
+          <h1 className="app-section-title mb-3">Esta página no existe</h1>
+          <p className="small text-body-secondary mb-0">
+            La dirección que buscas no está disponible. Revisa la URL o vuelve al inicio.
           </p>
-          <Link
-            href="/"
-            className="mt-4 inline-flex h-8 items-center gap-1.5 rounded-lg bg-primary px-2.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/80"
-          >
+          <Link href="/" className="btn btn-primary mt-4">
             Volver al inicio
           </Link>
         </div>

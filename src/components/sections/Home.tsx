@@ -1,27 +1,45 @@
-"use client";
-
-import { Button } from "@/components/ui/button";
+import { ArrowRight, Mail } from "lucide-react";
 import { PROFILE } from "@/data/profile";
 
-export function Home({
-  onNavigate,
-}: {
-  onNavigate?: (section: string) => void;
-}) {
+const FACTS = [
+  { label: "Rol", value: PROFILE.role },
+  { label: "Stack base", value: "Python · JavaScript · Bootstrap" },
+  { label: "Datos", value: "PostgreSQL · MariaDB" },
+  { label: "Enfoque", value: "Scripts, APIs e interfaces claras" },
+];
+
+export function Home() {
   return (
-    <div className="mx-auto flex max-w-2xl flex-col items-center gap-4 px-4 text-center">
-      <p className="font-mono text-sm text-primary">whoami</p>
-      <h1 className="text-4xl font-semibold text-foreground sm:text-5xl">
-        {PROFILE.name}
-      </h1>
-      <p className="font-mono text-lg text-muted">{PROFILE.role}</p>
-      <p className="max-w-md text-sm text-muted">{PROFILE.tagline}</p>
-      <div className="mt-4 flex gap-3">
-        <Button onClick={() => onNavigate?.("projects")}>Ver proyectos</Button>
-        <Button variant="outline" onClick={() => onNavigate?.("contact")}>
-          Contacto
-        </Button>
+    <section id="inicio" className="app-hero">
+      <div className="container app-container">
+        <div className="row align-items-center g-5">
+          <div className="col-lg-7">
+            <p className="app-eyebrow mb-3">{PROFILE.role}</p>
+            <h1 className="app-hero-title mb-3">{PROFILE.name}</h1>
+            <p className="app-hero-lead mb-4">{PROFILE.intro}</p>
+            <div className="d-flex flex-wrap gap-2">
+              <a href="#proyectos" className="btn btn-primary">
+                Ver proyectos <ArrowRight size={16} />
+              </a>
+              <a href="#contacto" className="btn btn-outline-primary">
+                <Mail size={16} /> Contacto
+              </a>
+            </div>
+          </div>
+
+          <div className="col-lg-5">
+            <div className="app-card p-4">
+              <p className="app-eyebrow mb-3">Resumen</p>
+              {FACTS.map((fact) => (
+                <div className="app-hero-fact" key={fact.label}>
+                  <span className="app-hero-fact-label">{fact.label}</span>
+                  <span className="app-hero-fact-value">{fact.value}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
       </div>
-    </div>
+    </section>
   );
 }

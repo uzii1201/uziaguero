@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect } from "react";
-import { Background } from "@/components/layout/Background";
 import { Footer } from "@/components/layout/Footer";
 
 export default function Error({
@@ -16,22 +15,17 @@ export default function Error({
   }, [error]);
 
   return (
-    <div className="relative flex min-h-screen flex-col">
-      <Background />
-      <main className="flex flex-1 items-center justify-center px-4">
-        <div className="mx-auto flex max-w-lg flex-col items-center gap-4 text-center">
-          <p className="font-mono text-sm text-destructive">500 — internal error</p>
-          <h1 className="text-4xl font-semibold text-foreground sm:text-5xl">
-            Algo salió mal
-          </h1>
-          <p className="font-mono text-sm text-muted">
+    <div className="d-flex flex-column min-vh-100">
+      <main className="flex-grow-1 d-flex align-items-center justify-content-center px-3 py-5">
+        <div className="app-card p-4 text-center" style={{ maxWidth: "32rem" }}>
+          <p className="app-eyebrow mb-3" style={{ color: "var(--app-danger)" }}>
+            500 — internal error
+          </p>
+          <h1 className="app-section-title mb-3">Algo salió mal</h1>
+          <p className="small text-body-secondary mb-0">
             El proceso terminó con un código de salida distinto de cero. Intenta de nuevo.
           </p>
-          <button
-            type="button"
-            onClick={reset}
-            className="mt-4 inline-flex h-8 items-center gap-1.5 rounded-lg bg-primary px-2.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/80"
-          >
+          <button type="button" onClick={reset} className="btn btn-primary mt-4">
             Reintentar
           </button>
         </div>

@@ -3,19 +3,29 @@ export interface ExtraInterest {
   title: string;
   description: string;
   icon: "terminal" | "workflow" | "server" | "camera" | "music" | "book" | "layers" | "gamepad";
+  url?: string;
+  linkLabel?: string;
 }
 
 export const EXTRAS: ExtraInterest[] = [
   {
+    id: "uzii",
+    title: "uzii",
+    description: "Mi proyecto musical: un espacio para compartir mi obra y experimentar con sonido.",
+    icon: "music",
+    url: "https://uzii1201.github.io/uzii/",
+    linkLabel: "Visitar uzii",
+  },
+  {
     id: "linux",
     title: "Linux",
-    description: "Uso Linux como entorno principal de desarrollo desde hace años.",
+    description: "Uso Linux como entorno principal de desarrollo desde 2025.",
     icon: "terminal",
   },
   {
     id: "automation",
     title: "Automatización",
-    description: "Me gusta automatizar tareas repetitivas con scripts y CI/CD.",
+    description: "Me gusta automatizar tareas repetitivas con scripts.",
     icon: "workflow",
   },
   {
@@ -37,9 +47,9 @@ export const EXTRAS: ExtraInterest[] = [
     icon: "music",
   },
   {
-    id: "books",
-    title: "Libros",
-    description: "Lector de ciencia ficción y libros técnicos de arquitectura de software.",
+    id: "lectura",
+    title: "Lectura",
+    description: "Disfruto el manga, los libros y las historias de corte filosófico.",
     icon: "book",
   },
   {
@@ -51,7 +61,7 @@ export const EXTRAS: ExtraInterest[] = [
   {
     id: "gamedev",
     title: "Desarrollo de Videojuegos",
-    description: "Me gusta el desarrollo de videojuegos como hobby y proyectos personales con Godot.",
+    description: "Me gusta el desarrollo de videojuegos como hobby; uso el motor Godot.",
     icon: "gamepad",
   },
 ];

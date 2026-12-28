@@ -1,50 +1,93 @@
-import { Code2 } from "lucide-react";
-import {
-  HoverCard,
-  HoverCardContent,
-  HoverCardTrigger,
-} from "@/components/ui/hover-card";
-import { STACK_GROUPS } from "@/data/stack";
+import { STACK_GROUPS, type StackTech } from "@/data/stack";
+
+const USAGE_ORDER: Record<string, number> = {
+  Diario: 0,
+  Frecuente: 1,
+  Ocasional: 2,
+  Esporádico: 3,
+};
+
+const USAGE_LEVEL: Record<string, number> = {
+  Diario: 4,
+  Frecuente: 3,
+  Ocasional: 2,
+  Esporádico: 1,
+};
+
+function usageRank(usage: string) {
+  return USAGE_ORDER[usage] ?? 4;
+}
+
+function UsageBadge({ usage }: { usage: string }) {
+  const level = USAGE_LEVEL[usage] ?? 1;
+
+  return (
+    <span className="app-usage" title={`Frecuencia de uso: ${usage}`}>
+      <span className="app-usage-bars" aria-hidden="true">
+        {[1, 2, 3, 4].map((step) => (
+          <span
+            key={step}
+            className={`app-usage-bar${step <= level ? " app-usage-bar-on" : ""}`}
+          />
+        ))}
+      </span>
+      {usage}
+    </span>
+  );
+}
+
+function StackItem({ tech }: { tech: StackTech }) {
+  return (
+    <li className="app-stack-item">
+      <div className="d-flex flex-wrap align-items-center justify-content-between gap-2">
+        <span className="app-stack-name">{tech.name}</span>
+        <div className="d-flex flex-wrap align-items-center gap-2">
+          {tech.experience && <span className="app-tag">{tech.experience}</span>}
+          <UsageBadge usage={tech.usage} />
+        </div>
+      </div>
+      <p className="app-stack-desc mb-0">{tech.description}</p>
+    </li>
+  );
+}
 
 export function Stack() {
   return (
-    <div className="mx-auto w-full max-w-4xl px-4">
-      <div className="grid gap-8 sm:grid-cols-2">
-        {STACK_GROUPS.map((group) => (
-          <div key={group.id}>
-            <h2 className="mb-3 font-mono text-sm text-primary">{group.title}</h2>
-            <div className="flex flex-col gap-2">
-              {group.items.map((tech) => (
-                <HoverCard key={tech.id}>
-                  <HoverCardTrigger
-                    delay={100}
-                    render={
-                      <button
-                        type="button"
-                        className="flex items-center gap-2 rounded-md border border-border bg-card px-3 py-2 text-left text-sm text-foreground transition-colors hover:border-primary/50"
-                      />
-                    }
-                  >
-                    <Code2 className="size-4 text-muted" />
-                    {tech.name}
-                  </HoverCardTrigger>
-                  <HoverCardContent className="w-64 bg-card font-mono text-xs">
-                    <p className="text-sm font-medium text-foreground">{tech.name}</p>
-                    <p className="mt-2 text-muted">
-                      <span className="text-primary">experiencia:</span> {tech.experience}
-                    </p>
-                    <p className="text-muted">
-                      <span className="text-primary">uso:</span> {tech.usage}
-                    </p>
-                    <p className="mt-2 text-muted">{tech.description}</p>
+    <section id="stack" className="app-section">
+      <div className="container app-container">
+        <header className="mb-4">
+          <p className="app-eyebrow mb-2">02 · Stack técnico</p>
+          <h2 className="app-section-title mb-2">Herramientas y experiencia</h2>
+          <p className="app-section-lead mb-0">
+            Organizado por área de trabajo y ordenado por frecuencia de uso: Diario,
+            Frecuente, Ocasional y Esporádico. Las barras indican esa frecuencia de
+            mayor a menor.
+          </p>
+        </header>
 
-                  </HoverCardContent>
-                </HoverCard>
-              ))}
+        <div className="row row-cols-1 row-cols-lg-2 g-4">
+          {STACK_GROUPS.map((group) => (
+            <div className="col" key={group.id}>
+              <div className="app-card app-stack-group h-100">
+                <div className="d-flex align-items-center justify-content-between gap-2 mb-1">
+                  <h3 className="h5 mb-0">{group.title}</h3>
+                  <span className="app-tag">{group.items.length}</span>
+                </div>
+                {group.subtitle && (
+                  <p className="small text-body-secondary mb-3">{group.subtitle}</p>
+                )}
+                <ul className="list-unstyled mb-0">
+                  {[...group.items]
+                    .sort((a, b) => usageRank(a.usage) - usageRank(b.usage))
+                    .map((tech) => (
+                      <StackItem key={tech.id} tech={tech} />
+                    ))}
+                </ul>
+              </div>
             </div>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
-    </div>
+    </section>
   );
 }
