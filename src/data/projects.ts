@@ -4,7 +4,7 @@ export interface Project {
   description: string;
   tech: string[];
   image: string;
-  repoUrl: string;
+  repoUrl?: string;
   demoUrl?: string;
 }
 
@@ -28,13 +28,21 @@ export const PROJECTS: Project[] = [
     repoUrl: "https://github.com/uzii1201/PowerRename",
   },
   {
-    id: "uzii-landing",
-    name: "Uzii Landing",
+    id: "ihambox",
+    name: "iHambox",
     description:
-      "Página web estilo linktree moderno/neon con diseño responsivo y animaciones.",
+      "Landing/portafolio para iHamboxTeam, creador de mods de Minecraft y experiencias en Roblox. Presenta su perfil, proyectos y modelos 3D con una estética oscura y enfocada en su trabajo.",
+    tech: ["Next.js", "TypeScript", "Bootstrap"],
+    image: "/images/projects/ihambox.png",
+    demoUrl: "https://ihambox.vercel.app/",
+  },
+  {
+    id: "uzii-landing",
+    name: "uzii",
+    description:
+      "Landing personal estilo linktree moderno/neon con diseño responsivo y animaciones.",
     tech: ["JavaScript", "HTML", "CSS"],
     image: "/images/projects/uzii_landing.png",
-    repoUrl: "https://github.com/uzii1201/uzii",
     demoUrl: "https://uzii.vercel.app/",
   },
 ];

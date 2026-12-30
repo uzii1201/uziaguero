@@ -41,14 +41,16 @@ export function Projects() {
                   </div>
                 </div>
                 <div className="card-footer d-flex gap-3 px-3 py-2">
-                  <a
-                    href={project.repoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="app-link small d-inline-flex align-items-center gap-1"
-                  >
-                    <Code2 size={15} /> Repo
-                  </a>
+                  {project.repoUrl && (
+                    <a
+                      href={project.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="app-link small d-inline-flex align-items-center gap-1"
+                    >
+                      <Code2 size={15} /> Repo
+                    </a>
+                  )}
                   {project.demoUrl && (
                     <a
                       href={project.demoUrl}

@@ -218,7 +218,7 @@ export const STACK_GROUPS: StackGroup[] = [
       {
         id: "typescript",
         name: "TypeScript",
-        usage: "Esporádico",
+        usage: "Ocasional",
         description: "Superset tipado de JavaScript — uso personal.",
       },
       {
